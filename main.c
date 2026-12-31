@@ -6,10 +6,10 @@
 PSP_MODULE_INFO("GardaArena", 0, 1, 0);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER | THREAD_ATTR_VFPU);
 
-#define WORLD_W 960
+#define WORLD_W 480
 #define HERO_HP 300
 #define TOWER_HP 500
-#define TOWER_X 800
+#define TOWER_X 390
 #define TOWER_Y 136
 #define TOWER_RANGE 90
 #define HERO_RANGE 45
@@ -93,13 +93,23 @@ int main(void) {
         /* batas jangkauan turret */
         rect(TOWER_X - TOWER_RANGE - cam, 70, 2, 132, 0xFF3030C0);
 
-        if (tp > 0) {
-            rect(TOWER_X - 16 - cam, TOWER_Y - 24, 32, 48, 0xFF2020A0);
-            rect(TOWER_X - 25 - cam, TOWER_Y - 36, tp / 10, 5, 0xFF0000FF);
+        /* markas sendiri */
+        rect(8, 112, 24, 48, 0xFFA06020);
+        rect(14, 104, 12, 8, 0xFFFFD080);
+        if (tp > 0) {   /* menara musuh */
+            rect(TOWER_X - 20, TOWER_Y + 14, 40, 12, 0xFF404040);
+            rect(TOWER_X - 12, TOWER_Y - 22, 24, 36, 0xFF808080);
+            rect(TOWER_X - 18, TOWER_Y - 34, 36, 12, 0xFF2020D0);
+            rect(TOWER_X - 5, TOWER_Y - 14, 10, 10, 0xFF00FFFF);
+            rect(TOWER_X - 25, TOWER_Y - 44, tp / 10, 6, 0xFF0000FF);
         }
-        if (hp > 0) {
-            rect(hx - 8 - cam, hy - 8, 16, 16, 0xFFFF9020);
-            rect(hx - 15 - cam, hy - 18, hp / 10, 4, 0xFF00FF00);
+        if (hp > 0) {   /* hero */
+            rect(hx - 6, hy - 18, 12, 10, 0xFF90C8FF);   /* kepala */
+            rect(hx - 8, hy - 8, 16, 16, 0xFFFF9020);    /* badan */
+            rect(hx - 7, hy + 8, 5, 8, 0xFF402010);      /* kaki */
+            rect(hx + 2, hy + 8, 5, 8, 0xFF402010);
+            rect(hx + 10, hy - 16, 3, 22, 0xFFFFFFFF);   /* pedang */
+            rect(hx - 15, hy - 27, hp / 10, 4, 0xFF00FF00);
         }
         if (atk_cd > 22)   /* efek pukulan */
             rect(TOWER_X - 6 - cam, TOWER_Y - 6, 12, 12, 0xFF00FFFF);
@@ -108,7 +118,9 @@ int main(void) {
 
         pspDebugScreenSetOffset(off);
         pspDebugScreenSetXY(1, 1);
-        pspDebugScreenPrintf("HP %d   TURRET %d", hp > 0 ? hp : 0, tp > 0 ? tp : 0);
+        pspDebugScreenPrintf("HP KAMU %d      HP MENARA %d", hp > 0 ? hp : 0, tp > 0 ? tp : 0);
+        pspDebugScreenSetXY(1, 4);
+        pspDebugScreenPrintf("MISI: dekati menara merah, tahan KOTAK");
         pspDebugScreenSetXY(1, 31);
         pspDebugScreenPrintf("Analog: gerak   Kotak: serang");
         if (hp <= 0 || tp <= 0) {
